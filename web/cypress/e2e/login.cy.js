@@ -39,6 +39,4 @@ describe('Login', () => {
       .should('be.visible')
 
   })
-
-  //testes de login
 })
