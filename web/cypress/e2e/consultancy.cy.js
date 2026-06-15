@@ -1,10 +1,13 @@
 describe('Formulario de consultoria', () => {
 
-    it('Deve solicitar consultoria individual', () => {
+    beforeEach(() => {
         cy.start()
         cy.formLoginSubmit('papito@webdojo.com', 'katana123')
-
         cy.goTo('Formulários', 'Consultoria')
+    })
+
+    it('Deve solicitar consultoria individual', () => {
+
 
         cy.get('input[placeholder="Digite seu nome completo"]').type('Fernando Papito')
         cy.get('#email').type('papito@teste.com.br')
@@ -82,10 +85,33 @@ describe('Formulario de consultoria', () => {
         cy.contains('button', 'Enviar formulário')
             .click()
 
-        cy.contains('Sucesso!')
+
+
+        cy.contains('h3', 'Sucesso!')
             .should('be.visible')
+            .and('have.text', 'Sucesso!')
 
+    })
 
+    it('Deve verificar mensagem campos obrigatórios', () => {
+
+        cy.contains('button', 'Enviar formulário')
+            .click()
+
+        cy.contains('p', 'Digite nome e sobrenome')
+            .should('be.visible')
+            .and('have.class', 'text-red-400')
+            .and('have.css', 'color', 'rgb(248, 113, 113)')
+
+        cy.contains('p', 'Informe um email válido')
+            .should('be.visible')
+            .and('have.class', 'text-red-400')
+            .and('have.css', 'color', 'rgb(248, 113, 113)')
+
+        cy.contains('p', 'Você precisa aceitar os termos de uso')
+            .should('be.visible')
+            .and('have.class', 'text-red-400')
+            .and('have.css', 'color', 'rgb(248, 113, 113)')
     })
 
 

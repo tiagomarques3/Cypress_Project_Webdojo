@@ -1,8 +1,12 @@
 
 describe('Login', () => {
-  it('Deve logar com sucesso', () => {
+
+  beforeEach(() => {
     cy.start()
     cy.formLoginSubmit('papito@webdojo.com', 'katana123')
+  })
+
+  it('Deve logar com sucesso', () => {
 
     cy.get('[data-cy="user-name"]')
       .should('be.visible')
@@ -14,8 +18,6 @@ describe('Login', () => {
   })
 
   it('Não deve logar com senha inválida', () => {
-    cy.start()
-    cy.formLoginSubmit('papito@webdojo.com', 'katana321')
 
     cy.contains('Acesso negado! Tente novamente.')
       .should('be.visible')
@@ -32,8 +34,6 @@ describe('Login', () => {
   })
 
   it('Não deve logar com e-mail inválido', () => {
-    cy.start()
-    cy.formLoginSubmit('papitowebdojo.com', 'katana123')
 
     cy.contains('p', 'Hmm... esse email parece estar errado 🤔')
       .should('be.visible')
